@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termo de Autorização Online — Torneios SESI de Robótica e STEM Racing 2026/2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sesi-blue: #004b8d;
+      --sesi-green: #43b02a;
+      --sesi-dark: #1e293b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .paper-sheet {
+      background: #ffffff;
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.1), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sesi-top-ribbon {
+      height: 10px;
+      background: linear-gradient(90deg, #004b8d 0%, #004b8d 82%, #43b02a 82%, #43b02a 100%);
+    }
+
+    .form-line-input {
+      border: none;
+      border-bottom: 1.5px solid #94a3b8;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 4px 4px 0 0;
+      font-size: 0.92rem;
+      color: #0f172a;
+      transition: border-color 0.2s, background-color 0.2s;
+      width: 100%;
+    }
+
+    .form-line-input:focus {
+      outline: none;
+      border-bottom-color: #004b8d;
+      background: #eff6ff;
+    }
+
+    .form-line-input.input-error {
+      border-bottom-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .sig-pad-wrapper {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+      position: relative;
+      touch-action: none;
+    }
+
+    .sig-pad-wrapper.input-error {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    canvas#signatureCanvas {
+      width: 100%;
+      height: 160px;
+      display: block;
+      cursor: crosshair;
+      border-radius: 6px;
+    }
+
+    .choice-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .choice-box:hover {
+      border-color: #004b8d;
+      background: #f8fafc;
+    }
+
+    .choice-box.selected-auth {
+      border-color: #004b8d;
+      background: #eff6ff;
+      color: #004b8d;
+      font-weight: 700;
+    }
+
+    .choice-box.selected-deny {
+      border-color: #334155;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 16mm 14mm 16mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.38 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .paper-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .paper-content {
+        padding: 8px 0 0 0 !important;
+      }
+
+      .form-line-input {
+        background: transparent !important;
+        border-bottom: 1px solid #334155 !important;
+        border-radius: 0 !important;
+        padding: 1px 4px !important;
+        font-size: 9.5pt !important;
+        color: #000000 !important;
+      }
+
+      .sig-pad-wrapper {
+        border: none !important;
+        background: transparent !important;
+        border-bottom: 1px solid #000000 !important;
+        border-radius: 0 !important;
+      }
+
+      canvas#signatureCanvas {
+        height: 95px !important;
+      }
+
+      .choice-box {
+        border: none !important;
+        padding: 2px 8px 2px 0 !important;
+        background: transparent !important;
+      }
+
+      .section-block {
+        break-inside: avoid;
+      }
+
+      .sesi-footer {
+        margin-top: 18px !important;
+        padding-top: 8px !important;
+        border-top: 1px solid #94a3b8 !important;
+        font-size: 7.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Barra superior de controle (não aparece na impressão/PDF) -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#004b8d] text-white font-extrabold text-xs tracking-tight">SESI</span>
+        <div>
+          <h1 class="text-sm font-bold text-slate-800 leading-tight">Termo de Autorização Online</h1>
+          <p class="text-xs text-slate-500">Temporada 2026/2027 • Preenchimento e assinatura digital</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex flex-wrap rounded-lg bg-slate-100 p-1 border border-slate-200 gap-0.5" role="tablist" aria-label="Tipo de termo">
+          <button type="button" id="tabCompetidor" role="tab" aria-selected="true"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-white text-[#004b8d] shadow-sm transition">
+            Competidor Menor
+          </button>
+          <button type="button" id="tabMentorMenor" role="tab" aria-selected="false"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+            Mentor Menor
+          </button>
+          <button type="button" id="tabMentorMaior" role="tab" aria-selected="false"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+            Mentor Maior
+          </button>
+          <button type="button" id="tabTecnico" role="tab" aria-selected="false"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+            Técnico
+          </button>
+        </div>
+
+        <button type="button" id="btnCoachConfig"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Pré-preencher Equipe
+        </button>
+
+        <button type="button" id="btnPrintTop"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#004b8d] hover:bg-[#003a6e] rounded-lg shadow-sm transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Gerar PDF Assinado
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner de status / instruções para os pais -->
+  <div class="no-print max-w-4xl mx-auto px-4 mt-5">
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 flex items-start gap-3 text-xs sm:text-sm text-blue-900">
+      <svg class="w-5 h-5 text-[#004b8d] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div>
+        <span class="font-semibold">Como funciona:</span> Preencha os dados do estudante e do responsável legal abaixo, escolha a opção de uso de imagem, assine diretamente na tela (com o dedo ou mouse) e clique em <strong>"Gerar PDF Assinado"</strong> para salvar e enviar ao técnico da equipe.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificação -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+    <span id="toastIcon"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Modal de configuração do técnico (pré-preencher equipe/escola) -->
+  <div id="coachModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Pré-preencher Dados da Equipe (Opcional)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Salve os dados fixos para que os pais não precisem digitar novamente.</p>
+        </div>
+        <button type="button" id="closeCoachModal" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Equipe</label>
+          <input type="text" id="cfgEquipe" placeholder="Ex: SESI Robotech #123" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#004b8d]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Escola ou instituição</label>
+          <input type="text" id="cfgEscola" placeholder="Ex: Escola SESI Novo Gama" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#004b8d]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Departamento Regional</label>
+            <input type="text" id="cfgDR" placeholder="Ex: SESI-GO / SESI-DF" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#004b8d]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
+            <input type="text" id="cfgCidade" placeholder="Ex: Novo Gama" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#004b8d]" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="btnCopyLink" class="px-3.5 py-2 text-xs font-semibold text-[#004b8d] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+          Copiar Link com Dados
+        </button>
+        <button type="button" id="btnApplyCoach" class="px-4 py-2 text-xs font-semibold text-white bg-[#004b8d] hover:bg-[#003a6e] rounded-lg transition">
+          Aplicar no Formulário
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folha principal do documento (formato idêntico ao PDF oficial) -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 mt-5">
+    <form id="termoForm" novalidate class="paper-sheet rounded-xl border border-slate-200">
+      <div class="sesi-top-ribbon"></div>
+
+      <div class="paper-content p-5 sm:p-10 space-y-6">
+        <!-- Cabeçalho SESI -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="flex items-center">
+            <!-- Logo SESI vetorial -->
+            <svg width="112" height="36" viewBox="0 0 140 45" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SESI">
+              <text x="0" y="34" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#004b8d" letter-spacing="-2">SESI</text>
+              <circle cx="107" cy="9" r="4.5" fill="#43b02a"/>
+            </svg>
+          </div>
+          <div class="no-print text-right">
+            <span id="badgeTipo" class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#004b8d] border border-blue-200">
+              Competidor Menor de Idade
+            </span>
+          </div>
+        </div>
+
+        <!-- Título Oficial -->
+        <div class="text-center space-y-1 pt-1">
+          <h2 id="docTitle" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-tight leading-snug">
+            TERMO DE AUTORIZAÇÃO DE PARTICIPAÇÃO E USO DE IMAGEM<br class="hidden sm:inline" /> E VOZ DO COMPETIDOR MENOR DE IDADE
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-800 uppercase">
+            TORNEIOS SESI DE ROBÓTICA E STEM RACING — TEMPORADA 2026/2027
+          </p>
+        </div>
+
+        <!-- Alerta de validação -->
+        <div id="validationSummary" class="no-print hidden bg-red-50 border border-red-200 text-red-800 rounded-lg p-3 text-xs space-y-1">
+          <p class="font-bold">Por favor, preencha os campos obrigatórios destacados em vermelho antes de gerar o PDF:</p>
+          <ul id="validationList" class="list-disc list-inside space-y-0.5"></ul>
+        </div>
+
+        <!-- SEÇÃO: IDENTIFICAÇÃO DO COMPETIDOR / MENTOR -->
+        <section class="section-block space-y-3">
+          <h3 id="secStudentTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide border-b border-slate-200 pb-1">
+            IDENTIFICAÇÃO DO COMPETIDOR
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-3 text-sm">
+            <div class="sm:col-span-12 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="studentName" class="font-medium text-slate-800 whitespace-nowrap">Nome completo: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="studentName" required placeholder="Nome completo do(a) estudante" class="form-line-input" />
+            </div>
+
+            <div id="studentDobWrapper" class="sm:col-span-5 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="studentDob" class="font-medium text-slate-800 whitespace-nowrap">Data de nascimento: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="studentDob" required maxlength="10" placeholder="DD/MM/AAAA" class="form-line-input" />
+            </div>
+
+            <div id="studentDocWrapper" class="sm:col-span-7 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="studentDoc" class="font-medium text-slate-800 whitespace-nowrap">CPF ou documento de identificação: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="studentDoc" required placeholder="000.000.000-00 ou RG" class="form-line-input" />
+            </div>
+
+            <div id="adultCpfWrapper" class="sm:col-span-5 hidden flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="adultCpf" class="font-medium text-slate-800 whitespace-nowrap">CPF: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="adultCpf" maxlength="14" placeholder="000.000.000-00" class="form-line-input" />
+            </div>
+
+            <div id="adultContactWrapper" class="sm:col-span-7 hidden flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="adultContact" class="font-medium text-slate-800 whitespace-nowrap">E-mail ou telefone: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="adultContact" placeholder="(00) 00000-0000 ou e-mail" class="form-line-input" />
+            </div>
+
+            <div class="sm:col-span-6 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label id="lblEquipe" for="teamName" class="font-medium text-slate-800 whitespace-nowrap">Equipe: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="teamName" required placeholder="Nome da equipe" class="form-line-input" />
+            </div>
+
+            <div class="sm:col-span-6 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label id="lblEscola" for="schoolName" class="font-medium text-slate-800 whitespace-nowrap">Escola ou instituição: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="schoolName" required placeholder="Nome da escola/instituição" class="form-line-input" />
+            </div>
+
+            <!-- Campo extra exclusivo para Mentor Menor -->
+            <div id="mentorVinculoWrapper" class="sm:col-span-6 hidden flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="mentorVinculo" class="font-medium text-slate-800 whitespace-nowrap">Vínculo com a equipe:</label>
+              <input type="text" id="mentorVinculo" placeholder="Ex: Ex-competidor, estudante colaborador" class="form-line-input" />
+            </div>
+
+            <div id="drWrapper" class="sm:col-span-12 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="regionalDept" class="font-medium text-slate-800 whitespace-nowrap">Departamento Regional: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="regionalDept" required placeholder="Ex: SESI-DF, SESI-GO, SESI-SP..." class="form-line-input" />
+            </div>
+          </div>
+
+          <!-- Programa(s) -->
+          <div class="pt-2">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2">Programa(s): <span class="text-red-600 no-print">*</span></p>
+            <div id="programGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="programa" value="FIRST LEGO League Challenge" class="w-4 h-4 accent-[#004b8d] rounded" />
+                <span>FIRST LEGO League Challenge</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="programa" value="FIRST Tech Challenge" class="w-4 h-4 accent-[#004b8d] rounded" />
+                <span>FIRST Tech Challenge</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="programa" value="FIRST Robotics Competition" class="w-4 h-4 accent-[#004b8d] rounded" />
+                <span>FIRST Robotics Competition</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="programa" value="STEM Racing" class="w-4 h-4 accent-[#004b8d] rounded" />
+                <span>STEM Racing</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO: IDENTIFICAÇÃO DO RESPONSÁVEL LEGAL -->
+        <section id="parentSection" class="section-block space-y-3 pt-2">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide border-b border-slate-200 pb-1">
+            IDENTIFICAÇÃO DO RESPONSÁVEL LEGAL
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-3 text-sm">
+            <div class="sm:col-span-12 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="parentName" class="font-medium text-slate-800 whitespace-nowrap">Nome completo: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="parentName" required placeholder="Nome completo do(a) pai, mãe ou responsável legal" class="form-line-input" />
+            </div>
+
+            <div class="sm:col-span-5 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="parentCpf" class="font-medium text-slate-800 whitespace-nowrap">CPF: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="parentCpf" required maxlength="14" placeholder="000.000.000-00" class="form-line-input" />
+            </div>
+
+            <div class="sm:col-span-7 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="parentContact" class="font-medium text-slate-800 whitespace-nowrap">E-mail ou telefone: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="parentContact" required placeholder="(00) 00000-0000 ou e-mail" class="form-line-input" />
+            </div>
+
+            <div class="sm:col-span-12 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="parentCondition" class="font-medium text-slate-800 whitespace-nowrap">Condição em que exerce a responsabilidade legal: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="parentCondition" required placeholder="Ex: Mãe, Pai, Tutor(a) legal, Guardião(ã)" class="form-line-input" />
+            </div>
+
+            <div class="sm:col-span-12 flex flex-col gap-1">
+              <label for="parentProofDoc" class="font-medium text-slate-800">Quando aplicável, identificação do documento que comprova essa condição:</label>
+              <input type="text" id="parentProofDoc" placeholder="Opcional — ex: Termo de guarda nº ..., Certidão" class="form-line-input" />
+            </div>
+          </div>
+
+          <!-- Acolhimento institucional -->
+          <div class="pt-2 border-t border-slate-200/80">
+            <div class="no-print flex items-center justify-between mb-2">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+                <input type="checkbox" id="toggleInstitutional" class="w-4 h-4 accent-[#004b8d] rounded" />
+                <span>Preencher caso seja acolhimento institucional (opcional)</span>
+              </label>
+            </div>
+            <div id="institutionalFields" class="hidden space-y-2.5 text-sm">
+              <p class="font-medium text-slate-800">Em caso de acolhimento institucional:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-2.5">
+                <div class="sm:col-span-7 flex flex-col sm:flex-row sm:items-end gap-1.5">
+                  <label for="instName" class="font-medium text-slate-800 whitespace-nowrap">Instituição:</label>
+                  <input type="text" id="instName" class="form-line-input" />
+                </div>
+                <div class="sm:col-span-5 flex flex-col sm:flex-row sm:items-end gap-1.5">
+                  <label for="instCnpj" class="font-medium text-slate-800 whitespace-nowrap">CNPJ:</label>
+                  <input type="text" id="instCnpj" maxlength="18" placeholder="00.000.000/0000-00" class="form-line-input" />
+                </div>
+                <div class="sm:col-span-12 flex flex-col sm:flex-row sm:items-end gap-1.5">
+                  <label for="instRole" class="font-medium text-slate-800 whitespace-nowrap">Cargo ou função da pessoa que assina:</label>
+                  <input type="text" id="instRole" class="form-line-input" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULAS DO TERMO (Dinâmicas conforme Competidor Menor ou Mentor Menor) -->
+        <div id="legalClausesContainer" class="space-y-5 text-xs sm:text-[13.5px] leading-relaxed text-slate-800 text-justify">
+          <!-- Conteúdo injetado via JS com texto 100% fiel aos PDFs -->
+        </div>
+
+        <!-- ESCOLHA DE AUTORIZAÇÃO DE IMAGEM E VOZ (posicionada junto à cláusula correspondente) -->
+        <section class="section-block bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <p class="text-xs sm:text-sm font-bold text-slate-900">
+            Assinalar uma opção referente à Autorização de Uso de Imagem e Voz: <span class="text-red-600 no-print">*</span>
+          </p>
+          <div class="flex flex-wrap gap-3" id="imageAuthGroup">
+            <label class="choice-box" id="lblAutorizo">
+              <input type="radio" name="imageAuth" value="AUTORIZO" class="w-4 h-4 accent-[#004b8d]" />
+              <span class="font-bold tracking-wide">AUTORIZO</span>
+            </label>
+            <label class="choice-box" id="lblNaoAutorizo">
+              <input type="radio" name="imageAuth" value="NÃO AUTORIZO" class="w-4 h-4 accent-slate-800" />
+              <span class="font-bold tracking-wide">NÃO AUTORIZO</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- DECLARAÇÃO FINAL, CIDADE, DATA E ASSINATURA DIGITAL -->
+        <section class="section-block space-y-5 pt-2">
+          <p id="finalDeclaration" class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">
+            Declaro que exerço legitimamente a responsabilidade legal pelo(a) competidor(a), que li e compreendi este termo e que a opção assinalada corresponde à minha vontade.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 text-sm">
+            <div class="sm:col-span-7 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="signCity" class="font-medium text-slate-800 whitespace-nowrap">Cidade: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="signCity" required placeholder="Nome da cidade" class="form-line-input" />
+            </div>
+            <div class="sm:col-span-5 flex flex-col sm:flex-row sm:items-end gap-1.5">
+              <label for="signDate" class="font-medium text-slate-800 whitespace-nowrap">Data: <span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="signDate" required maxlength="10" placeholder="DD/MM/AAAA" class="form-line-input" />
+            </div>
+          </div>
+
+          <!-- Área de Assinatura Digital -->
+          <div class="space-y-2 pt-2">
+            <div class="no-print flex items-center justify-between">
+              <label id="sigFieldLabel" class="text-xs sm:text-sm font-bold text-slate-800">
+                Assinatura do responsável legal (assinatura na tela): <span class="text-red-600">*</span>
+              </label>
+              <button type="button" id="btnClearSig"
+                class="text-xs font-semibold text-slate-600 hover:text-red-600 px-2.5 py-1 rounded-md border border-slate-200 hover:border-red-200 bg-white transition">
+                Limpar assinatura
+              </button>
+            </div>
+
+            <div id="sigWrapper" class="sig-pad-wrapper">
+              <canvas id="signatureCanvas"></canvas>
+              <div id="sigPlaceholder" class="no-print pointer-events-none absolute inset-0 flex items-center justify-center text-xs sm:text-sm text-slate-400 select-none">
+                Assine aqui com o dedo ou mouse
+              </div>
+            </div>
+
+            <div class="text-center pt-1">
+              <p id="sigPrintTitle" class="text-xs sm:text-sm font-bold text-slate-900">Nome e assinatura do responsável legal</p>
+              <p id="printedParentName" class="text-xs text-slate-600 mt-0.5 min-h-[16px]"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Barra de ações no final do formulário (oculta na impressão) -->
+        <div class="no-print pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button type="button" id="btnResetForm"
+            class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+            Limpar tudo
+          </button>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button type="button" id="btnPrintBottom"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-white bg-[#004b8d] hover:bg-[#003a6e] rounded-xl shadow-md transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Concluir e Gerar PDF Assinado
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodapé Institucional SESI -->
+        <footer class="sesi-footer pt-6 mt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-[#004b8d]">
+          <div>
+            <p class="font-bold">SESI</p>
+            <p>Serviço Social da Indústria</p>
+          </div>
+          <div>
+            <p>SBN Quadra 1 Bloco C - Ed. Roberto Simonsen</p>
+            <p>70040 903 Brasília DF</p>
+          </div>
+          <div class="sm:text-right">
+            <p>Tel (61) 3317 9001</p>
+            <p>www.portaldaindustria.com.br/SESI</p>
+          </div>
+        </footer>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        mode: 'competidor', // 'competidor' | 'mentor_menor'
+        hasSigned: false
+      };
+
+      const CLAUSES = {
+        competidor: {
+          title: 'TERMO DE AUTORIZAÇÃO DE PARTICIPAÇÃO E USO DE IMAGEM<br class="hidden sm:inline" /> E VOZ DO COMPETIDOR MENOR DE IDADE',
+          badge: 'Competidor Menor de Idade',
+          secTitle: 'IDENTIFICAÇÃO DO COMPETIDOR',
+          lblEquipe: 'Equipe:',
+          lblEscola: 'Escola ou instituição:',
+          declaration: 'Declaro que exerço legitimamente a responsabilidade legal pelo(a) competidor(a), que li e compreendi este termo e que a opção assinalada corresponde à minha vontade.',
+          html: `
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">1. AUTORIZAÇÃO DE PARTICIPAÇÃO</h3>
+              <p>Na condição de responsável legal pelo(a) competidor(a) identificado(a), autorizo sua participação nas atividades dos Torneios SESI de Robótica e/ou STEM Racing da temporada 2026/2027, no(s) programa(s) assinalado(s).</p>
+              <p>Esta autorização compreende as etapas regionais e, caso haja classificação e sejam cumpridos os requisitos do programa, a etapa nacional, realizada no Festival SESI de Robótica. Não será necessária nova autorização de participação apenas em razão dessa progressão, desde que mantidos o escopo e as condições deste termo.</p>
+              <p>A participação deverá observar os regulamentos e as orientações disponibilizados pela organização, com respeito à integridade, à dignidade e ao bem-estar do(a) competidor(a).</p>
+              <p>Este termo não substitui autorizações específicas de viagem ou outros documentos eventualmente exigidos para deslocamento e hospedagem.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">2. AUTORIZAÇÃO DE USO DE IMAGEM E VOZ</h3>
+              <p>O uso gratuito da imagem e da voz do(a) competidor(a) pelo SERVIÇO SOCIAL DA INDÚSTRIA — SESI, por seus Departamentos Regionais e Departamento Nacional, nas condições descritas a seguir.</p>
+              <p>A autorização abrange registros realizados durante as atividades dos torneios da temporada 2026/2027, incluindo apresentações, partidas, entrevistas, depoimentos, premiações e demais atividades da programação, nas etapas regionais e nacional.</p>
+              <p>O uso terá finalidade institucional, educacional e jornalística relacionada à robótica de competição e ao STEM Racing do SESI. Poderá ocorrer em fotografias, vídeos, transmissões, matérias, publicações impressas, sites, redes sociais e outros canais de comunicação vinculados à divulgação dos programas e de seus eventos.</p>
+              <p>Os registros poderão ser produzidos por equipes próprias ou profissionais contratados pela organização, que deverão atuar conforme suas orientações. Também poderão ser fornecidos à imprensa para cobertura dos eventos, dentro da finalidade informada.</p>
+              <p>A autorização contempla a divulgação durante a temporada e, posteriormente, de seus resultados e de sua memória institucional. A edição deverá preservar o contexto, a dignidade e a imagem do(a) competidor(a), sem exposição vexatória ou constrangedora.</p>
+              <p>Este termo não autoriza a exposição da vida particular ou familiar do(a) competidor(a), a venda dos registros para exploração comercial independente nem seu uso em campanhas publicitárias de patrocinadores ou terceiros. Também não abrange atividades escolares desvinculadas dos torneios.</p>
+              <p>A participação em entrevistas e depoimentos deverá respeitar a vontade e o bem-estar do(a) estudante, sem constrangimento.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">3. ESCOLHA E REVOGAÇÃO</h3>
+              <p>A autorização de imagem e voz é distinta da autorização de participação. Sua negativa ou revogação não impedirá, por si só, a participação do(a) competidor(a).</p>
+              <p>A revogação poderá ser solicitada pelo responsável legal. O SESI avaliará as providências cabíveis quanto aos usos futuros e aos materiais já divulgados, conforme os direitos aplicáveis.</p>
+              <p>A organização deverá registrar a opção assinalada e orientar as equipes responsáveis pela cobertura para seu cumprimento nas etapas regional e nacional.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">4. DADOS PESSOAIS E CONTATO</h3>
+              <p>Os dados deste termo serão utilizados para inscrição, organização e comprovação da participação, comunicação com o responsável legal e administração da escolha sobre imagem e voz, com acesso limitado às pessoas que necessitem dessas informações.</p>
+            </section>
+          `
+        },
+        mentor_menor: {
+          title: 'TERMO DE AUTORIZAÇÃO DE PARTICIPAÇÃO E USO DE IMAGEM E VOZ DO <span class="underline">MENTOR MENOR DE IDADE</span>',
+          badge: 'Mentor Menor de Idade',
+          secTitle: 'IDENTIFICAÇÃO DO MENTOR',
+          lblEquipe: 'Equipe acompanhada:',
+          lblEscola: 'Escola ou instituição da equipe:',
+          declaration: 'Declaro que exerço legitimamente a responsabilidade legal pelo(a) mentor(a), que li e compreendi este termo e que a opção assinalada corresponde à minha vontade.',
+          html: `
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">1. AUTORIZAÇÃO DE PARTICIPAÇÃO</h3>
+              <p>Na condição de responsável legal pelo(a) mentor(a) identificado(a), autorizo sua participação como acompanhante e apoiador(a) da equipe nas atividades dos Torneios SESI de Robótica e/ou STEM Racing da temporada 2026/2027, no(s) programa(s) assinalado(s).</p>
+              <p>Esta autorização compreende as etapas regionais e, caso a equipe se classifique e sejam cumpridos os requisitos de inscrição e credenciamento, a etapa nacional, realizada no Festival SESI de Robótica. Não será necessária nova autorização apenas em razão dessa progressão, desde que mantidos o escopo e as condições deste termo.</p>
+              <p>A participação como mentor(a) deverá estar registrada no sistema de inscrição do evento e observar os regulamentos, os limites de credenciamento e as orientações da organização.</p>
+              <p>Este termo não substitui autorizações específicas de viagem ou outros documentos eventualmente exigidos para deslocamento, acompanhamento e hospedagem.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">2. PAPEL DO MENTOR E LIMITES DE ATUAÇÃO</h3>
+              <p>Estou ciente de que o(a) mentor(a) exerce função de orientação, incentivo e apoio à aprendizagem da equipe. Pode compartilhar experiências, sugerir fontes de pesquisa, apresentar referências e formular perguntas que estimulem a reflexão e a autonomia dos competidores.</p>
+              <p>O credenciamento como mentor(a) não confere condição de competidor(a), técnico(a), juiz(a) ou árbitro(a), nem permite substituir integrantes da equipe nas atividades competitivas.</p>
+              <p>Durante o torneio, o(a) mentor(a):</p>
+              <ul class="list-disc list-inside space-y-1 pl-2">
+                <li>Poderá acompanhar a equipe no pit ou estande e nas demais áreas permitidas pelo credenciamento e pela organização.</li>
+                <li>Não poderá ingressar nas áreas de competição das arenas, nas salas de avaliação ou nos espaços de deliberação reservados.</li>
+                <li>Não poderá intervir nas partidas ou avaliações, questionar tecnicamente juízes e árbitros sobre pontuações e decisões, nem apresentar contestações em nome da equipe. Essas questões deverão seguir os procedimentos oficiais e ser conduzidas pelas pessoas habilitadas pelo regulamento.</li>
+                <li>Não poderá executar, corrigir ou concluir tarefas competitivas em lugar dos estudantes, incluindo construção, programação, reparos, elaboração de soluções ou preparação das apresentações.</li>
+              </ul>
+              <p>A mentoria deverá preservar a autoria e o protagonismo dos competidores também durante a preparação da equipe. Orientar e estimular a aprendizagem não significa realizar o trabalho pelos estudantes.</p>
+              <p>Esses limites não impedem a comunicação de situações de risco, violência ou irregularidades à organização ou aos canais competentes.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">3. CONDUTA E PROTEÇÃO DOS PARTICIPANTES</h3>
+              <p>Comprometo-me a orientar o(a) mentor(a) quanto ao respeito aos participantes, às regras de convivência, aos limites de acesso e às instruções da organização.</p>
+              <p>A condição de mentor(a) não autoriza, por si só, a captação ou divulgação de imagens, documentos ou dados pessoais de outros participantes. Eventuais registros deverão observar as regras do evento e as autorizações aplicáveis.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">4. AUTORIZAÇÃO DE USO DE IMAGEM E VOZ</h3>
+              <p>O uso gratuito da imagem e da voz do(a) mentor(a) pelo SERVIÇO SOCIAL DA INDÚSTRIA — SESI, por seus Departamentos Regionais e Departamento Nacional, em registros realizados nas atividades dos torneios da temporada 2026/2027, nas etapas regionais e nacional.</p>
+              <p>A autorização abrange fotografias, filmagens, entrevistas e depoimentos destinados à comunicação institucional, educacional e jornalística dos programas, em materiais impressos, sites, redes sociais, transmissões, matérias e outros canais de comunicação.</p>
+              <p>Os registros poderão ser produzidos por equipes próprias ou profissionais contratados pela organização e fornecidos à imprensa para cobertura dos eventos. Poderão ser utilizados durante a temporada e posteriormente para divulgar seus resultados e preservar sua memória institucional, exclusivamente nessas finalidades.</p>
+              <p>A edição deverá preservar o contexto, a dignidade e o bem-estar do(a) mentor(a). Entrevistas e depoimentos deverão respeitar sua vontade, sem constrangimento.</p>
+              <p>Este termo não autoriza a exposição de sua vida particular ou familiar, a venda dos registros para exploração comercial independente nem seu uso em campanhas publicitárias de patrocinadores ou terceiros.</p>
+              <p>A autorização de imagem e voz é distinta da autorização de participação. Sua negativa ou revogação não impedirá, por si só, a participação como mentor(a). A revogação poderá ser solicitada pelo responsável legal, com avaliação das providências cabíveis sobre usos futuros e materiais já divulgados.</p>
+              <p>A organização deverá registrar a opção assinalada e observá-la nas etapas regional e nacional.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">5. DADOS PESSOAIS E CONTATO</h3>
+              <p>Os dados deste termo serão utilizados para inscrição, credenciamento, organização e comprovação da participação, comunicação com o responsável legal e administração da escolha sobre imagem e voz.</p>
+            </section>
+          `
+        },
+        mentor_maior: {
+          title: 'TERMO DE PARTICIPAÇÃO E USO DE IMAGEM E VOZ DO MENTOR MAIOR DE IDADE',
+          badge: 'Mentor Maior de Idade',
+          secTitle: 'IDENTIFICAÇÃO DO MENTOR',
+          lblEquipe: 'Equipe acompanhada:',
+          lblEscola: 'Escola ou instituição da equipe:',
+          sigFieldLabel: 'Assinatura do(a) mentor(a) (assinatura na tela):',
+          sigPrintTitle: 'Nome e assinatura do(a) mentor(a)',
+          declaration: 'Declaro que li e compreendi este termo, que estou ciente dos limites da minha atuação e que a opção assinalada corresponde à minha vontade.',
+          html: `
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">1. PARTICIPAÇÃO</h3>
+              <p>Declaro ser maior de 18 anos e participar como mentor(a) da equipe identificada nas atividades dos Torneios SESI de Robótica e/ou STEM Racing da temporada 2026/2027, no(s) programa(s) assinalado(s).</p>
+              <p>Minha participação compreende as etapas regionais e, caso a equipe se classifique e sejam cumpridos os requisitos de inscrição e credenciamento, a etapa nacional, realizada no Festival SESI de Robótica. Comprometo-me a manter minha participação registrada no sistema de inscrição do evento e a observar os regulamentos, os limites de credenciamento e as orientações da organização.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">2. PAPEL DO MENTOR E LIMITES DE ATUAÇÃO</h3>
+              <p>Minha atuação consiste em orientar, incentivar e apoiar a aprendizagem da equipe, compartilhando experiências, sugerindo fontes de pesquisa, apresentando referências e formulando perguntas que estimulem a reflexão e a autonomia dos competidores.</p>
+              <p>Reconheço que meu credenciamento como mentor(a) não me confere condição de competidor(a), técnico(a), juiz(a) ou árbitro(a), nem me permite substituir integrantes da equipe nas atividades competitivas.</p>
+              <p>Durante o torneio, comprometo-me a:</p>
+              <ul class="list-disc list-inside space-y-1 pl-2">
+                <li>Acompanhar a equipe no pit ou estande e nas demais áreas permitidas pelo meu credenciamento e pela organização.</li>
+                <li>Respeitar a proibição de ingresso nas áreas de competição das arenas, nas salas de avaliação e nos espaços de deliberação reservados.</li>
+                <li>Não intervir nas partidas ou avaliações, questionar tecnicamente juízes e árbitros sobre pontuações e decisões, nem apresentar contestações em nome da equipe. Essas questões deverão seguir os procedimentos oficiais e ser conduzidas pelas pessoas habilitadas pelo regulamento.</li>
+                <li>Não executar, corrigir ou concluir tarefas competitivas em lugar dos estudantes, incluindo construção, programação, reparos, elaboração de soluções ou preparação das apresentações.</li>
+              </ul>
+              <p>Comprometo-me a preservar a autoria e o protagonismo dos competidores também durante a preparação da equipe, oferecendo orientação que favoreça a aprendizagem sem realizar o trabalho pelos estudantes. Esses limites não impedem a comunicação de situações de risco, violência ou irregularidades à organização ou aos canais competentes.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">3. CONDUTA E PROTEÇÃO DOS PARTICIPANTES</h3>
+              <p>Comprometo-me a agir com respeito, contribuir para um ambiente educativo e acolhedor e observar as orientações de segurança e convivência do evento.</p>
+              <p>Utilizarei eventuais dados pessoais e documentos dos integrantes da equipe exclusivamente para as atividades que justifiquem meu acesso, sem divulgação em canais não autorizados. Minha condição de mentor(a) não autoriza, por si só, a captação ou divulgação de imagens de outros participantes. Eventuais registros deverão observar as regras do evento e as autorizações aplicáveis.</p>
+              <p>Este termo não me confere responsabilidade legal pelos competidores menores de idade nem poderes para assinar autorizações em nome deles.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">4. AUTORIZAÇÃO DE USO DA MINHA IMAGEM E VOZ</h3>
+              <p>O uso gratuito da minha imagem e voz pelo SESI — Departamentos Regionais e Departamento Nacional — e pela CNI e pelo SENAI na divulgação institucional dos Torneios SESI de Robótica e STEM Racing.</p>
+              <p>A autorização abrange fotografias, filmagens, entrevistas e depoimentos registrados nas atividades da temporada 2026/2027, nas etapas regionais e nacional, para finalidades institucionais, educacionais e jornalísticas relacionadas aos programas.</p>
+              <p>Esses registros poderão integrar materiais impressos, sites, redes sociais, transmissões, matérias e outros canais de comunicação. Poderão ser utilizados durante a temporada e posteriormente para divulgação de seus resultados e preservação da memória institucional, exclusivamente nessas finalidades.</p>
+              <p>A edição deverá preservar o contexto e a dignidade da pessoa retratada. Não estão autorizadas a exposição da minha vida particular ou familiar, a venda dos registros para exploração comercial independente nem sua utilização em campanhas de terceiros alheias aos programas.</p>
+              <p>A autorização poderá ser revogada mediante solicitação, com avaliação das providências cabíveis sobre usos futuros e materiais já divulgados. A negativa ou revogação não impede, por si só, minha participação como mentor(a).</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">5. DADOS PESSOAIS E CONTATO</h3>
+              <p>Os dados deste termo serão utilizados para inscrição, credenciamento, organização e comprovação da participação, comunicação sobre os eventos e administração da escolha sobre imagem e voz.</p>
+            </section>
+          `
+        },
+        tecnico: {
+          title: 'TERMO DE PARTICIPAÇÃO E USO DE IMAGEM E VOZ DO TÉCNICO DE EQUIPE',
+          badge: 'Técnico de Equipe',
+          secTitle: 'IDENTIFICAÇÃO',
+          lblEquipe: 'Equipe:',
+          lblEscola: 'Escola ou instituição:',
+          sigFieldLabel: 'Assinatura do(a) técnico(a) de equipe (assinatura na tela):',
+          sigPrintTitle: 'Nome e assinatura do(a) técnico(a) de equipe',
+          declaration: 'Declaro que li e compreendi este termo e que a opção assinalada corresponde à minha vontade.',
+          html: `
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">1. PARTICIPAÇÃO</h3>
+              <p>Declaro ser maior de 18 anos e responsável pela orientação da equipe identificada, atuando como seu(sua) técnico(a) durante a temporada 2026/2027.</p>
+              <p>Minha participação compreende as etapas regionais e, em caso de classificação da equipe e atendimento aos requisitos do programa, a etapa nacional, realizada no Festival SESI de Robótica.</p>
+              <p>Comprometo-me a conhecer e cumprir os regulamentos e as orientações disponibilizados pela organização, respeitar os participantes e voluntários e zelar pela segurança, dignidade e bem-estar dos estudantes sob minha orientação.</p>
+              <p>Respeitarei o protagonismo dos estudantes e os limites de atuação do técnico previstos em cada programa, bem como as regras de acesso, acompanhamento e registro das atividades de avaliação.</p>
+              <p>Este termo não substitui as autorizações individuais dos responsáveis legais pelos competidores menores de idade e não me confere, por si só, poderes para assinar em nome deles.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">2. PROTEÇÃO DAS INFORMAÇÕES E DA IMAGEM DOS ESTUDANTES</h3>
+              <p>Comprometo-me a utilizar os dados pessoais e documentos dos estudantes aos quais tiver acesso exclusivamente para as atividades relacionadas à equipe e à competição, observando as orientações da escola ou instituição e da organização.</p>
+              <p>Não divulgarei documentos, dados pessoais ou informações reservadas das avaliações em canais não autorizados. Eventual produção ou publicação de imagens dos estudantes deverá observar as autorizações aplicáveis e as regras da instituição e do evento.</p>
+              <p>Este termo autoriza apenas o uso da minha própria imagem e voz, conforme a escolha abaixo.</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">3. AUTORIZAÇÃO DE USO DA MINHA IMAGEM E VOZ</h3>
+              <p>O uso gratuito da minha imagem e voz pelo SESI — Departamentos Regionais e Departamento Nacional — e pela CNI e pelo SENAI na divulgação institucional dos Torneios SESI de Robótica e STEM Racing.</p>
+              <p>A autorização abrange fotografias, filmagens, entrevistas e depoimentos registrados nas atividades da temporada 2026/2027, nas etapas regionais e nacional, para finalidades institucionais, educacionais e jornalísticas relacionadas aos programas.</p>
+              <p>Esses registros poderão integrar materiais impressos, sites, redes sociais, transmissões, matérias e outros canais de comunicação. Poderão ser utilizados durante a temporada e posteriormente para divulgação de seus resultados e preservação da memória institucional, exclusivamente nessas finalidades.</p>
+              <p>A edição deverá preservar o contexto e a dignidade da pessoa retratada. Não estão autorizadas a venda dos registros para exploração comercial independente nem sua utilização em campanhas de terceiros alheias aos programas.</p>
+              <p>A autorização poderá ser revogada mediante solicitação, com avaliação das providências cabíveis sobre os materiais já divulgados. A negativa ou revogação não impede, por si só, minha atuação como técnico(a).</p>
+            </section>
+
+            <section class="section-block space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide">4. DADOS PESSOAIS E CONTATO</h3>
+              <p>Os dados deste termo serão utilizados para organizar e registrar minha participação, comunicar orientações sobre os eventos e administrar a escolha sobre imagem e voz.</p>
+            </section>
+          `
+        }
+      };
+
+      // Elementos DOM
+      const tabCompetidor = document.getElementById('tabCompetidor');
+      const tabMentorMenor = document.getElementById('tabMentorMenor');
+      const tabMentorMaior = document.getElementById('tabMentorMaior');
+      const tabTecnico = document.getElementById('tabTecnico');
+      const docTitle = document.getElementById('docTitle');
+      const badgeTipo = document.getElementById('badgeTipo');
+      const secStudentTitle = document.getElementById('secStudentTitle');
+      const lblEquipe = document.getElementById('lblEquipe');
+      const lblEscola = document.getElementById('lblEscola');
+      const studentDobWrapper = document.getElementById('studentDobWrapper');
+      const studentDocWrapper = document.getElementById('studentDocWrapper');
+      const adultCpfWrapper = document.getElementById('adultCpfWrapper');
+      const adultContactWrapper = document.getElementById('adultContactWrapper');
+      const mentorVinculoWrapper = document.getElementById('mentorVinculoWrapper');
+      const drWrapper = document.getElementById('drWrapper');
+      const parentSection = document.getElementById('parentSection');
+      const legalClausesContainer = document.getElementById('legalClausesContainer');
+      const finalDeclaration = document.getElementById('finalDeclaration');
+      const sigFieldLabel = document.getElementById('sigFieldLabel');
+      const sigPrintTitle = document.getElementById('sigPrintTitle');
+
+      const studentNameInput = document.getElementById('studentName');
+      const parentNameInput = document.getElementById('parentName');
+      const printedParentName = document.getElementById('printedParentName');
+      const studentDob = document.getElementById('studentDob');
+      const adultCpf = document.getElementById('adultCpf');
+      const parentCpf = document.getElementById('parentCpf');
+      const signDate = document.getElementById('signDate');
+      const instCnpj = document.getElementById('instCnpj');
+
+      // Data de hoje automática
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, '0');
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const yyyy = today.getFullYear();
+      signDate.value = `${dd}/${mm}/${yyyy}`;
+
+      // Toast helper
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        const toastIcon = document.getElementById('toastIcon');
+        toastMsg.textContent = msg;
+        toastIcon.textContent = isError ? '⚠️' : '✓';
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), 3500);
+      }
+
+      // Alternar entre os 4 termos oficiais
+      function updatePrintedSigner() {
+        const isAdult = state.mode === 'mentor_maior' || state.mode === 'tecnico';
+        printedParentName.textContent = isAdult ? studentNameInput.value.trim() : parentNameInput.value.trim();
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        const cfg = CLAUSES[mode];
+        const isAdult = mode === 'mentor_maior' || mode === 'tecnico';
+        const hasVinculo = mode === 'mentor_menor' || mode === 'mentor_maior';
+
+        docTitle.innerHTML = cfg.title;
+        badgeTipo.textContent = cfg.badge;
+        secStudentTitle.textContent = cfg.secTitle;
+        lblEquipe.innerHTML = cfg.lblEquipe + ' <span class="text-red-600 no-print">*</span>';
+        lblEscola.innerHTML = cfg.lblEscola + ' <span class="text-red-600 no-print">*</span>';
+        legalClausesContainer.innerHTML = cfg.html;
+        finalDeclaration.textContent = cfg.declaration;
+
+        sigFieldLabel.innerHTML = (cfg.sigFieldLabel || 'Assinatura do responsável legal (assinatura na tela):') + ' <span class="text-red-600">*</span>';
+        sigPrintTitle.textContent = cfg.sigPrintTitle || 'Nome e assinatura do responsável legal';
+
+        studentNameInput.placeholder = isAdult ? 'Nome completo' : 'Nome completo do(a) estudante';
+
+        // Campos de menor vs maior de idade
+        studentDobWrapper.classList.toggle('hidden', isAdult);
+        studentDobWrapper.classList.toggle('flex', !isAdult);
+        studentDocWrapper.classList.toggle('hidden', isAdult);
+        studentDocWrapper.classList.toggle('flex', !isAdult);
+
+        adultCpfWrapper.classList.toggle('hidden', !isAdult);
+        adultCpfWrapper.classList.toggle('flex', isAdult);
+        adultContactWrapper.classList.toggle('hidden', !isAdult);
+        adultContactWrapper.classList.toggle('flex', isAdult);
+
+        parentSection.classList.toggle('hidden', isAdult);
+
+        // Vínculo com a equipe (apenas mentores)
+        mentorVinculoWrapper.classList.toggle('hidden', !hasVinculo);
+        mentorVinculoWrapper.classList.toggle('flex', hasVinculo);
+        drWrapper.classList.toggle('sm:col-span-6', hasVinculo);
+        drWrapper.classList.toggle('sm:col-span-12', !hasVinculo);
+
+        // Estado visual das abas
+        const tabMap = {
+          competidor: tabCompetidor,
+          mentor_menor: tabMentorMenor,
+          mentor_maior: tabMentorMaior,
+          tecnico: tabTecnico
+        };
+        Object.entries(tabMap).forEach(([key, btn]) => {
+          const active = key === mode;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-[#004b8d]', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-600', !active);
+        });
+
+        document.querySelectorAll('.input-error').forEach((el) => el.classList.remove('input-error'));
+        document.getElementById('validationSummary').classList.add('hidden');
+        updatePrintedSigner();
+      }
+
+      tabCompetidor.addEventListener('click', () => setMode('competidor'));
+      tabMentorMenor.addEventListener('click', () => setMode('mentor_menor'));
+      tabMentorMaior.addEventListener('click', () => setMode('mentor_maior'));
+      tabTecnico.addEventListener('click', () => setMode('tecnico'));
+      setMode('competidor');
+
+      // Máscaras simples de entrada
+      function maskDate(el) {
+        let v = el.value.replace(/\D/g, '').slice(0, 8);
+        if (v.length >= 5) v = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+        else if (v.length >= 3) v = `${v.slice(0, 2)}/${v.slice(2)}`;
+        el.value = v;
+      }
+
+      function maskCpf(el) {
+        let v = el.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 9) v = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6, 9)}-${v.slice(9)}`;
+        else if (v.length > 6) v = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6)}`;
+        else if (v.length > 3) v = `${v.slice(0, 3)}.${v.slice(3)}`;
+        el.value = v;
+      }
+
+      function maskCnpj(el) {
+        let v = el.value.replace(/\D/g, '').slice(0, 14);
+        if (v.length > 12) v = `${v.slice(0, 2)}.${v.slice(2, 5)}.${v.slice(5, 8)}/${v.slice(8, 12)}-${v.slice(12)}`;
+        else if (v.length > 8) v = `${v.slice(0, 2)}.${v.slice(2, 5)}.${v.slice(5, 8)}/${v.slice(8)}`;
+        else if (v.length > 5) v = `${v.slice(0, 2)}.${v.slice(2, 5)}.${v.slice(5)}`;
+        else if (v.length > 2) v = `${v.slice(0, 2)}.${v.slice(2)}`;
+        el.value = v;
+      }
+
+      studentDob.addEventListener('input', () => maskDate(studentDob));
+      signDate.addEventListener('input', () => maskDate(signDate));
+      adultCpf.addEventListener('input', () => maskCpf(adultCpf));
+      parentCpf.addEventListener('input', () => maskCpf(parentCpf));
+      instCnpj.addEventListener('input', () => maskCnpj(instCnpj));
+
+      studentNameInput.addEventListener('input', updatePrintedSigner);
+      parentNameInput.addEventListener('input', updatePrintedSigner);
+
+      // Toggle acolhimento institucional
+      const toggleInstitutional = document.getElementById('toggleInstitutional');
+      const institutionalFields = document.getElementById('institutionalFields');
+      toggleInstitutional.addEventListener('change', () => {
+        institutionalFields.classList.toggle('hidden', !toggleInstitutional.checked);
+      });
+
+      // Estilização dos botões AUTORIZO / NÃO AUTORIZO
+      const lblAutorizo = document.getElementById('lblAutorizo');
+      const lblNaoAutorizo = document.getElementById('lblNaoAutorizo');
+      document.querySelectorAll('input[name="imageAuth"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          lblAutorizo.classList.remove('selected-auth');
+          lblNaoAutorizo.classList.remove('selected-deny');
+          if (radio.value === 'AUTORIZO' && radio.checked) lblAutorizo.classList.add('selected-auth');
+          if (radio.value === 'NÃO AUTORIZO' && radio.checked) lblNaoAutorizo.classList.add('selected-deny');
+        });
+      });
+
+      // Canvas de Assinatura Digital (Mouse + Touch)
+      const canvas = document.getElementById('signatureCanvas');
+      const sigPlaceholder = document.getElementById('sigPlaceholder');
+      const sigWrapper = document.getElementById('sigWrapper');
+      const ctx = canvas.getContext('2d');
+      let isDrawing = false;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        // Preserva desenho existente ao redimensionar
+        let imgData = null;
+        if (state.hasSigned && canvas.width > 0 && canvas.height > 0) {
+          imgData = canvas.toDataURL();
+        }
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#0f172a';
+        if (imgData) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = imgData;
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      setTimeout(resizeCanvas, 50);
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        isDrawing = true;
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        if (!state.hasSigned) {
+          state.hasSigned = true;
+          sigPlaceholder.classList.add('hidden');
+          sigWrapper.classList.remove('input-error');
+        }
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        if (e.cancelable) e.preventDefault();
+        const pos = getCoords(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        ctx.closePath();
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: true });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      document.getElementById('btnClearSig').addEventListener('click', () => {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        state.hasSigned = false;
+        sigPlaceholder.classList.remove('hidden');
+      });
+
+      // Modal Pré-preencher Equipe + Leitura de parâmetros da URL
+      const coachModal = document.getElementById('coachModal');
+      document.getElementById('btnCoachConfig').addEventListener('click', () => {
+        document.getElementById('cfgEquipe').value = document.getElementById('teamName').value;
+        document.getElementById('cfgEscola').value = document.getElementById('schoolName').value;
+        document.getElementById('cfgDR').value = document.getElementById('regionalDept').value;
+        document.getElementById('cfgCidade').value = document.getElementById('signCity').value;
+        coachModal.classList.remove('hidden');
+      });
+      document.getElementById('closeCoachModal').addEventListener('click', () => coachModal.classList.add('hidden'));
+
+      function applyCoachFields() {
+        const eq = document.getElementById('cfgEquipe').value.trim();
+        const esc = document.getElementById('cfgEscola').value.trim();
+        const dr = document.getElementById('cfgDR').value.trim();
+        const cid = document.getElementById('cfgCidade').value.trim();
+        if (eq) document.getElementById('teamName').value = eq;
+        if (esc) document.getElementById('schoolName').value = esc;
+        if (dr) document.getElementById('regionalDept').value = dr;
+        if (cid) document.getElementById('signCity').value = cid;
+        try {
+          localStorage.setItem('sesi_termo_cfg', JSON.stringify({ eq, esc, dr, cid }));
+        } catch (err) {}
+        coachModal.classList.add('hidden');
+        showToast('Dados da equipe aplicados ao formulário!');
+      }
+
+      document.getElementById('btnApplyCoach').addEventListener('click', applyCoachFields);
+
+      document.getElementById('btnCopyLink').addEventListener('click', () => {
+        applyCoachFields();
+        const params = new URLSearchParams();
+        const eq = document.getElementById('cfgEquipe').value.trim();
+        const esc = document.getElementById('cfgEscola').value.trim();
+        const dr = document.getElementById('cfgDR').value.trim();
+        const cid = document.getElementById('cfgCidade').value.trim();
+        if (eq) params.set('equipe', eq);
+        if (esc) params.set('escola', esc);
+        if (dr) params.set('dr', dr);
+        if (cid) params.set('cidade', cid);
+        const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link com dados copiado!')).catch(() => showToast('Dados salvos no navegador!'));
+        } else {
+          showToast('Dados aplicados!');
+        }
+      });
+
+      // Carregar parâmetros da URL ou localStorage ao abrir
+      (function loadPrefill() {
+        const params = new URLSearchParams(window.location.search);
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem('sesi_termo_cfg') || '{}');
+        } catch (err) {}
+        const eq = params.get('equipe') || saved.eq || '';
+        const esc = params.get('escola') || saved.esc || '';
+        const dr = params.get('dr') || saved.dr || '';
+        const cid = params.get('cidade') || saved.cid || '';
+        if (eq) document.getElementById('teamName').value = eq;
+        if (esc) document.getElementById('schoolName').value = esc;
+        if (dr) document.getElementById('regionalDept').value = dr;
+        if (cid) document.getElementById('signCity').value = cid;
+        const tipo = params.get('tipo');
+        if (tipo && CLAUSES[tipo]) setMode(tipo);
+      })();
+
+      // Validação e Impressão / Geração de PDF
+      function validateAndPrint() {
+        const errors = [];
+        const isAdult = state.mode === 'mentor_maior' || state.mode === 'tecnico';
+        const requiredFields = isAdult
+          ? [
+              { id: 'studentName', label: 'Nome completo' },
+              { id: 'adultCpf', label: 'CPF' },
+              { id: 'adultContact', label: 'E-mail ou telefone' },
+              { id: 'teamName', label: 'Equipe' },
+              { id: 'schoolName', label: 'Escola ou instituição' },
+              { id: 'regionalDept', label: 'Departamento Regional' },
+              { id: 'signCity', label: 'Cidade' },
+              { id: 'signDate', label: 'Data' }
+            ]
+          : [
+              { id: 'studentName', label: 'Nome completo do estudante' },
+              { id: 'studentDob', label: 'Data de nascimento do estudante' },
+              { id: 'studentDoc', label: 'CPF ou documento do estudante' },
+              { id: 'teamName', label: 'Equipe' },
+              { id: 'schoolName', label: 'Escola ou instituição' },
+              { id: 'regionalDept', label: 'Departamento Regional' },
+              { id: 'parentName', label: 'Nome completo do responsável legal' },
+              { id: 'parentCpf', label: 'CPF do responsável legal' },
+              { id: 'parentContact', label: 'E-mail ou telefone do responsável' },
+              { id: 'parentCondition', label: 'Condição de responsabilidade legal' },
+              { id: 'signCity', label: 'Cidade' },
+              { id: 'signDate', label: 'Data' }
+            ];
+
+        requiredFields.forEach((f) => {
+          const el = document.getElementById(f.id);
+          if (!el.value.trim()) {
+            el.classList.add('input-error');
+            errors.push(f.label);
+          } else {
+            el.classList.remove('input-error');
+          }
+        });
+
+        const checkedPrograms = document.querySelectorAll('input[name="programa"]:checked');
+        if (checkedPrograms.length === 0) {
+          errors.push('Selecione pelo menos um Programa');
+        }
+
+        const checkedAuth = document.querySelector('input[name="imageAuth"]:checked');
+        if (!checkedAuth) {
+          errors.push('Assinale AUTORIZO ou NÃO AUTORIZO para uso de imagem e voz');
+        }
+
+        if (!state.hasSigned) {
+          sigWrapper.classList.add('input-error');
+          errors.push(isAdult ? 'Assinatura digital na tela' : 'Assinatura digital do responsável legal na tela');
+        } else {
+          sigWrapper.classList.remove('input-error');
+        }
+
+        const summary = document.getElementById('validationSummary');
+        const list = document.getElementById('validationList');
+
+        if (errors.length > 0) {
+          list.innerHTML = errors.map((e) => `<li>${e}</li>`).join('');
+          summary.classList.remove('hidden');
+          summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast(`Faltam ${errors.length} campo(s) obrigatório(s).`, true);
+          return;
+        }
+
+        summary.classList.add('hidden');
+        updatePrintedSigner();
+        window.print();
+      }
+
+      document.getElementById('btnPrintTop').addEventListener('click', validateAndPrint);
+      document.getElementById('btnPrintBottom').addEventListener('click', validateAndPrint);
+
+      document.getElementById('btnResetForm').addEventListener('click', () => {
+        document.getElementById('termoForm').reset();
+        signDate.value = `${dd}/${mm}/${yyyy}`;
+        printedParentName.textContent = '';
+        lblAutorizo.classList.remove('selected-auth');
+        lblNaoAutorizo.classList.remove('selected-deny');
+        institutionalFields.classList.add('hidden');
+        document.getElementById('validationSummary').classList.add('hidden');
+        document.querySelectorAll('.input-error').forEach((el) => el.classList.remove('input-error'));
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        state.hasSigned = false;
+        sigPlaceholder.classList.remove('hidden');
+        showToast('Formulário limpo!');
+      });
+    })();
+  </script>
+</body>
+</html>
