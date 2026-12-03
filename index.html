@@ -372,7 +372,7 @@
 
             <div class="sm:col-span-6 flex flex-col sm:flex-row sm:items-end gap-1.5">
               <label id="lblEscola" for="schoolName" class="font-medium text-slate-800 whitespace-nowrap">Escola ou instituição: <span class="text-red-600 no-print">*</span></label>
-              <input type="text" id="schoolName" required placeholder="Nome da escola/instituição" class="form-line-input" />
+              <input type="text" id="schoolName" required value="CEF 01 do Gama" placeholder="Nome da escola/instituição" class="form-line-input" />
             </div>
 
             <!-- Campo extra exclusivo para Mentor Menor -->
@@ -382,8 +382,8 @@
             </div>
 
             <div id="drWrapper" class="sm:col-span-12 flex flex-col sm:flex-row sm:items-end gap-1.5">
-              <label for="regionalDept" class="font-medium text-slate-800 whitespace-nowrap">Departamento Regional: <span class="text-red-600 no-print">*</span></label>
-              <input type="text" id="regionalDept" required placeholder="Ex: SESI-DF, SESI-GO, SESI-SP..." class="form-line-input" />
+              <label for="regionalDept" class="font-medium text-slate-800 whitespace-nowrap">Departamento Regional:</label>
+              <input type="text" id="regionalDept" placeholder="Ex: SESI-DF, SESI-GO, SESI-SP..." class="form-line-input" />
             </div>
           </div>
 
@@ -392,7 +392,7 @@
             <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2">Programa(s): <span class="text-red-600 no-print">*</span></p>
             <div id="programGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
               <label class="inline-flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="programa" value="FIRST LEGO League Challenge" class="w-4 h-4 accent-[#004b8d] rounded" />
+                <input type="checkbox" name="programa" value="FIRST LEGO League Challenge" checked class="w-4 h-4 accent-[#004b8d] rounded" />
                 <span>FIRST LEGO League Challenge</span>
               </label>
               <label class="inline-flex items-center gap-2 cursor-pointer">
@@ -483,8 +483,8 @@
             Assinalar uma opção referente à Autorização de Uso de Imagem e Voz: <span class="text-red-600 no-print">*</span>
           </p>
           <div class="flex flex-wrap gap-3" id="imageAuthGroup">
-            <label class="choice-box" id="lblAutorizo">
-              <input type="radio" name="imageAuth" value="AUTORIZO" class="w-4 h-4 accent-[#004b8d]" />
+            <label class="choice-box selected-auth" id="lblAutorizo">
+              <input type="radio" name="imageAuth" value="AUTORIZO" checked class="w-4 h-4 accent-[#004b8d]" />
               <span class="font-bold tracking-wide">AUTORIZO</span>
             </label>
             <label class="choice-box" id="lblNaoAutorizo">
@@ -503,7 +503,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 text-sm">
             <div class="sm:col-span-7 flex flex-col sm:flex-row sm:items-end gap-1.5">
               <label for="signCity" class="font-medium text-slate-800 whitespace-nowrap">Cidade: <span class="text-red-600 no-print">*</span></label>
-              <input type="text" id="signCity" required placeholder="Nome da cidade" class="form-line-input" />
+              <input type="text" id="signCity" required value="Gama-DF" placeholder="Nome da cidade" class="form-line-input" />
             </div>
             <div class="sm:col-span-5 flex flex-col sm:flex-row sm:items-end gap-1.5">
               <label for="signDate" class="font-medium text-slate-800 whitespace-nowrap">Data: <span class="text-red-600 no-print">*</span></label>
@@ -1104,7 +1104,6 @@
               { id: 'adultContact', label: 'E-mail ou telefone' },
               { id: 'teamName', label: 'Equipe' },
               { id: 'schoolName', label: 'Escola ou instituição' },
-              { id: 'regionalDept', label: 'Departamento Regional' },
               { id: 'signCity', label: 'Cidade' },
               { id: 'signDate', label: 'Data' }
             ]
@@ -1114,7 +1113,6 @@
               { id: 'studentDoc', label: 'CPF ou documento do estudante' },
               { id: 'teamName', label: 'Equipe' },
               { id: 'schoolName', label: 'Escola ou instituição' },
-              { id: 'regionalDept', label: 'Departamento Regional' },
               { id: 'parentName', label: 'Nome completo do responsável legal' },
               { id: 'parentCpf', label: 'CPF do responsável legal' },
               { id: 'parentContact', label: 'E-mail ou telefone do responsável' },
@@ -1172,8 +1170,11 @@
       document.getElementById('btnResetForm').addEventListener('click', () => {
         document.getElementById('termoForm').reset();
         signDate.value = `${dd}/${mm}/${yyyy}`;
+        document.getElementById('schoolName').value = 'CEF 01 do Gama';
+        document.getElementById('regionalDept').value = '';
+        document.getElementById('signCity').value = 'Gama-DF';
         printedParentName.textContent = '';
-        lblAutorizo.classList.remove('selected-auth');
+        lblAutorizo.classList.add('selected-auth');
         lblNaoAutorizo.classList.remove('selected-deny');
         institutionalFields.classList.add('hidden');
         document.getElementById('validationSummary').classList.add('hidden');
