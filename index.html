@@ -512,21 +512,73 @@
           </div>
 
           <!-- Área de Assinatura Digital -->
-          <div class="space-y-2 pt-2">
-            <div class="no-print flex items-center justify-between">
+          <div class="space-y-2.5 pt-2">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2">
               <label id="sigFieldLabel" class="text-xs sm:text-sm font-bold text-slate-800">
-                Assinatura do responsável legal (assinatura na tela): <span class="text-red-600">*</span>
+                Assinatura do responsável legal: <span class="text-red-600">*</span>
               </label>
-              <button type="button" id="btnClearSig"
-                class="text-xs font-semibold text-slate-600 hover:text-red-600 px-2.5 py-1 rounded-md border border-slate-200 hover:border-red-200 bg-white transition">
-                Limpar assinatura
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex flex-wrap rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs gap-0.5">
+                  <button type="button" id="sigModeDraw" class="px-2.5 py-1 rounded-md font-semibold bg-white text-[#004b8d] shadow-sm transition">
+                    Assinar na tela
+                  </button>
+                  <button type="button" id="sigModeUpload" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition">
+                    Imagem / Foto
+                  </button>
+                  <button type="button" id="sigModeGov" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition">
+                    Assinar com GOV.BR
+                  </button>
+                </div>
+                <button type="button" id="btnClearSig"
+                  class="text-xs font-semibold text-slate-600 hover:text-red-600 px-2.5 py-1 rounded-md border border-slate-200 hover:border-red-200 bg-white transition">
+                  Limpar assinatura
+                </button>
+              </div>
             </div>
 
+            <!-- Modo 1: Assinar na tela -->
             <div id="sigWrapper" class="sig-pad-wrapper">
               <canvas id="signatureCanvas"></canvas>
               <div id="sigPlaceholder" class="no-print pointer-events-none absolute inset-0 flex items-center justify-center text-xs sm:text-sm text-slate-400 select-none">
                 Assine aqui com o dedo ou mouse
+              </div>
+            </div>
+
+            <!-- Modo 2: Enviar imagem ou fotografar assinatura -->
+            <div id="sigUploadBox" class="hidden space-y-2.5">
+              <div class="no-print flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#004b8d] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg cursor-pointer transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  Escolher imagem da assinatura
+                  <input type="file" id="sigFileInput" accept="image/*" class="hidden" />
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg cursor-pointer transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Fotografar assinatura
+                  <input type="file" id="sigCameraInput" accept="image/*" capture="environment" class="hidden" />
+                </label>
+                <button type="button" id="btnRemoveUploadSig" class="hidden text-xs font-semibold text-red-600 hover:text-red-700 px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 transition">
+                  Remover foto
+                </button>
+              </div>
+
+              <div id="sigUploadPreviewWrap" class="h-28 border-b border-slate-800 bg-slate-50/70 rounded-t-lg flex items-center justify-center overflow-hidden p-2">
+                <span id="sigUploadPlaceholder" class="no-print text-xs text-slate-400 text-center">
+                  Nenhuma imagem anexada. Envie uma imagem ou tire foto da assinatura no papel branco.
+                </span>
+                <img id="sigUploadPreview" alt="Assinatura anexada" class="hidden max-h-24 max-w-full object-contain mix-blend-multiply contrast-125" />
+              </div>
+            </div>
+
+            <!-- Modo 3: Assinar com GOV.BR -->
+            <div id="govBrBox" class="hidden space-y-2">
+              <div class="h-20 border-b border-slate-800 flex items-end justify-center pb-1">
+                <span class="no-print text-xs text-slate-400 italic">Espaço reservado para assinatura eletrônica GOV.BR no PDF</span>
+              </div>
+              <div class="no-print bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-900 space-y-1">
+                <p class="font-bold">Como assinar com o GOV.BR (no PC ou celular):</p>
+                <p>1. Clique em <strong>Gerar PDF para GOV.BR</strong> abaixo e escolha <strong>Salvar como PDF</strong>.</p>
+                <p>2. Acesse <a href="https://assinador.iti.br/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-emerald-800">assinador.iti.br</a> com sua conta GOV.BR (Prata ou Ouro), envie o PDF salvo, posicione a assinatura acima da linha e baixe o arquivo assinado.</p>
               </div>
             </div>
 
@@ -574,8 +626,10 @@
   <script>
     (function () {
       const state = {
-        mode: 'competidor', // 'competidor' | 'mentor_menor'
-        hasSigned: false
+        mode: 'competidor', // 'competidor' | 'mentor_menor' | 'mentor_maior' | 'tecnico'
+        sigMode: 'draw', // 'draw' | 'upload' | 'govbr'
+        hasSigned: false,
+        hasUploadedSig: false
       };
 
       const CLAUSES = {
@@ -1019,7 +1073,81 @@
       canvas.addEventListener('touchmove', moveDraw, { passive: false });
       window.addEventListener('touchend', endDraw);
 
-      document.getElementById('btnClearSig').addEventListener('click', () => {
+      const sigModeDrawBtn = document.getElementById('sigModeDraw');
+      const sigModeUploadBtn = document.getElementById('sigModeUpload');
+      const sigModeGovBtn = document.getElementById('sigModeGov');
+      const btnClearSig = document.getElementById('btnClearSig');
+      const sigUploadBox = document.getElementById('sigUploadBox');
+      const sigUploadPreviewWrap = document.getElementById('sigUploadPreviewWrap');
+      const sigUploadPreview = document.getElementById('sigUploadPreview');
+      const sigUploadPlaceholder = document.getElementById('sigUploadPlaceholder');
+      const btnRemoveUploadSig = document.getElementById('btnRemoveUploadSig');
+      const sigFileInput = document.getElementById('sigFileInput');
+      const sigCameraInput = document.getElementById('sigCameraInput');
+      const govBrBox = document.getElementById('govBrBox');
+      const btnPrintTop = document.getElementById('btnPrintTop');
+      const btnPrintBottom = document.getElementById('btnPrintBottom');
+
+      function setSigMode(sigMode) {
+        state.sigMode = sigMode;
+        const isDraw = sigMode === 'draw';
+        const isUpload = sigMode === 'upload';
+        const isGov = sigMode === 'govbr';
+
+        sigWrapper.classList.toggle('hidden', !isDraw);
+        btnClearSig.classList.toggle('hidden', !isDraw);
+        sigUploadBox.classList.toggle('hidden', !isUpload);
+        govBrBox.classList.toggle('hidden', !isGov);
+
+        const sigBtns = { draw: sigModeDrawBtn, upload: sigModeUploadBtn, govbr: sigModeGovBtn };
+        Object.entries(sigBtns).forEach(([k, btn]) => {
+          const active = k === sigMode;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-[#004b8d]', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-600', !active);
+        });
+
+        sigWrapper.classList.remove('input-error');
+        sigUploadPreviewWrap.classList.remove('border-red-500');
+        btnPrintTop.lastChild.textContent = isGov ? ' Gerar PDF para GOV.BR' : ' Gerar PDF Assinado';
+        btnPrintBottom.lastChild.textContent = isGov ? ' Concluir e Gerar PDF para GOV.BR' : ' Concluir e Gerar PDF Assinado';
+        if (isDraw) setTimeout(resizeCanvas, 20);
+      }
+
+      sigModeDrawBtn.addEventListener('click', () => setSigMode('draw'));
+      sigModeUploadBtn.addEventListener('click', () => setSigMode('upload'));
+      sigModeGovBtn.addEventListener('click', () => setSigMode('govbr'));
+
+      function handleSigFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          sigUploadPreview.src = ev.target.result;
+          sigUploadPreview.classList.remove('hidden');
+          sigUploadPlaceholder.classList.add('hidden');
+          btnRemoveUploadSig.classList.remove('hidden');
+          sigUploadPreviewWrap.classList.remove('border-red-500');
+          state.hasUploadedSig = true;
+          showToast('Imagem da assinatura anexada!');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      sigFileInput.addEventListener('change', (e) => handleSigFile(e.target.files[0]));
+      sigCameraInput.addEventListener('change', (e) => handleSigFile(e.target.files[0]));
+
+      btnRemoveUploadSig.addEventListener('click', () => {
+        sigUploadPreview.src = '';
+        sigUploadPreview.classList.add('hidden');
+        sigUploadPlaceholder.classList.remove('hidden');
+        btnRemoveUploadSig.classList.add('hidden');
+        sigFileInput.value = '';
+        sigCameraInput.value = '';
+        state.hasUploadedSig = false;
+      });
+
+      btnClearSig.addEventListener('click', () => {
         const rect = canvas.getBoundingClientRect();
         ctx.clearRect(0, 0, rect.width, rect.height);
         state.hasSigned = false;
@@ -1141,11 +1269,15 @@
           errors.push('Assinale AUTORIZO ou NÃO AUTORIZO para uso de imagem e voz');
         }
 
-        if (!state.hasSigned) {
+        if (state.sigMode === 'draw' && !state.hasSigned) {
           sigWrapper.classList.add('input-error');
           errors.push(isAdult ? 'Assinatura digital na tela' : 'Assinatura digital do responsável legal na tela');
+        } else if (state.sigMode === 'upload' && !state.hasUploadedSig) {
+          sigUploadPreviewWrap.classList.add('border-red-500');
+          errors.push('Anexar imagem ou foto da assinatura');
         } else {
           sigWrapper.classList.remove('input-error');
+          sigUploadPreviewWrap.classList.remove('border-red-500');
         }
 
         const summary = document.getElementById('validationSummary');
